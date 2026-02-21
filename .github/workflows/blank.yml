@@ -1,0 +1,22 @@
+name: Lancer les Pronostics
+on:
+  workflow_dispatch: # Active le bouton manuel sur mobile
+
+jobs:
+  calculer_ia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v3
+
+      - name: Préparer Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Installer les moteurs IA
+        run: |
+          pip install xgboost lightgbm catboost scikit-learn tensorflow pandas numpy requests
+
+      - name: Calculer les pronostics
+        run: python predict_match_outcome.py
